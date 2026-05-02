@@ -314,7 +314,7 @@ def main():
 
     files = filedialog.askopenfilenames(title="Select the files you want to convert:", filetypes=[("Chart Files", "*.bme *.bms"), ("All Files", "*.*")])
 #    >.<
-    print("Selected directory of file(s):")
+    print("Selected file(s):")
     for file in files:
         try:
             parse_single_bmx(file)
