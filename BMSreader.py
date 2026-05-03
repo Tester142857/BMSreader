@@ -189,7 +189,7 @@ def parse_single_bmx(file_dir):
     bpms.sort(key = lambda x: (int(x[0]), x[1]))
 
     if (len(irr_bars) == 1):
-        print(f'        Bar {irr_bars[0]} has irregular measure!')
+        print(f'        Bar {irr_bars[0]} has an irregular measure!')
     elif (len(irr_bars) > 1):
         irr_bars_numbers = ', '.join(irr_bars)
         print(f'        Bars {irr_bars_numbers} have irregular measures!')
