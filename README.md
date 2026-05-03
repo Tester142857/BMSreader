@@ -49,7 +49,7 @@ For each successfully analyzed *.bms* or *.bme* file, a *.txt* file with the sam
 
 A single *.txt* file looks like this:
 ```
-*=========================== measureS
+*=========================== MEASURES
 
 Bar [number]: [a measure such as 3/4]    # if the measure is regular, it will always appear in the form of [some number]/4
 Bar [number]: [a measure such as 15/16]?    # this bar has irregular measure but the program found an approximation with an error of less than 10^-6
