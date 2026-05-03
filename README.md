@@ -91,7 +91,7 @@ Bar [number]*:    # an asterisk(*) indicates an irregular measure within this ba
     [... so on]
 [... so on]
 
-*: This bar has a measure of a non-integer value. If intentional, see "Soft Landing in BMS"; if not, it might be caused by measures that aren't based on quarter notes, such as 7/8. To avoid ambiguity, the possible measure is not given.    # appears at the end of file when there exists any bar with irregular measure
+*: This bar has a measure other than ?/4. If intentional, see "Soft Landing in BMS"; if not, it might have a measure that isn\'t based on quarter notes, such as 7/8. To avoid ambiguity, the potential measure is marked with a question mark beside it. It may be taken as a reference.    # appears at the end of file when there exists any bar with irregular measure
 
 ```
 [*Soft Landing*, a.k.a. *ソフラン*.](https://ja.wikipedia.org/wiki/%E3%82%BD%E3%83%95%E3%83%A9%E3%83%B3) (The third definition on the page.)
@@ -100,6 +100,6 @@ The rest is up to your interpretation.
 
 ### Words from the Programmer
 
-I hope this program can save you from having to manually figure out whatever complex rhythm of a BMS song you were having trouble with : ]
+I hope this program save you from the burden of having to manually figure out whatever complex rhythms are in the BMS song you were having trouble with : ]
 
 DoDddsqa, 2026
