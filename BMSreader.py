@@ -303,7 +303,7 @@ def parse_single_bmx(file_dir):
         output_file.write('\n')
 
     if (len(irr_bars) != 0):
-        output_file.write('*: This bar has a measure other than ?/4. If intentional, see "Soft Landing in BMS"; if not, it might be because of measures that aren\'t based on quarter notes, such as 7/8. To avoid ambiguity, the potential measures would be marked with a question mark beside it. It may be taken as a reference.')
+        output_file.write('*: This bar has a measure other than ?/4. If the charter did this on purpose, see "Soft Landing in BMS"; if not, it might be due to a measure based not on quarter notes, such as 7/8. To avoid ambiguity, the potential measure is marked with a question mark beside it. It's only for reference.')
 
     sourse_file.close()
     output_file.close()
