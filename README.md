@@ -91,7 +91,7 @@ Bar [number]*:    # an asterisk(*) indicates an irregular measure within this ba
     [... so on]
 [... so on]
 
-*: This bar has a measure other than ?/4. If intentional, see "Soft Landing in BMS"; if not, it might have a measure that isn\'t based on quarter notes, such as 7/8. To avoid ambiguity, the potential measure is marked with a question mark beside it. It may be taken as a reference.    # appears at the end of file when there exists any bar with irregular measure
+*: This bar has a measure other than ?/4. If the charter did this on purpose, see "Soft Landing in BMS"; if not, it might be due to a measure based not on quarter notes, such as 7/8. To avoid ambiguity, the potential measure is marked with a question mark beside it. It's only for reference.    # appears at the end of file when there exists any bar with irregular measure
 
 ```
 [*Soft Landing*, a.k.a. *ソフラン*.](https://ja.wikipedia.org/wiki/%E3%82%BD%E3%83%95%E3%83%A9%E3%83%B3) (The third definition on the page.)
