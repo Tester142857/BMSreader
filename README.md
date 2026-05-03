@@ -102,4 +102,6 @@ The rest is up to your interpretation.
 
 I hope this program save you from the burden of having to manually figure out whatever complex rhythms are in the BMS song you were having trouble with : ]
 
+Inspired by [vschartTOpez-Generator](https://github.com/ziyang51571/vschartTOpez-Generator). Follow [this talent](https://github.com/ziyang51571) for more brilliant content!
+
 DoDddsqa, 2026
