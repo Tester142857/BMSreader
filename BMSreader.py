@@ -101,7 +101,7 @@ def parse_single_bmx(file_dir):
     main_info_idx = 0
 
     note_chart = []
-    measurement = {}
+    measures = {}
     bpms = []
     initial_bpm = ()
 
@@ -158,7 +158,7 @@ def parse_single_bmx(file_dir):
                         note_chart.append((bar, Fraction(i, length), note_ass[flag]))
             elif (channel == '02'):
                 measure = float(Decimal(mapping))
-                measurement[bar] = measure
+                measures[bar] = measure
                 if (4 * measure != int(4 * measure)):
                     irr_bars.append(bar)
             elif (channel == '03'):
@@ -189,12 +189,12 @@ def parse_single_bmx(file_dir):
     bpms.sort(key = lambda x: (int(x[0]), x[1]))
 
     if (len(irr_bars) == 1):
-        print(f'        Bar {irr_bars[0]} has irregular measurement!')
+        print(f'        Bar {irr_bars[0]} has an irregular measure!')
     elif (len(irr_bars) > 1):
         irr_bars_numbers = ', '.join(irr_bars)
-        print(f'        Bars {irr_bars_numbers} have irregular measurements!')
+        print(f'        Bars {irr_bars_numbers} have irregular measures!')
 
-    output_file.write('\n*--------------------------- MEASUREMENTS\n\n')
+    output_file.write('\n*--------------------------- MEASURES\n\n')
     measure_pre = ''
     for i in range(0, int(note_chart[-1][0]) + 1):
         i_str = str(i)
@@ -203,7 +203,7 @@ def parse_single_bmx(file_dir):
             i_str = '0' + i_str
         while len(i_pre_str) < 3:
             i_pre_str = '0' + i_pre_str
-        measure_val = measurement.get(i_str, 1) 
+        measure_val = measures.get(i_str, 1) 
         if i_str in irr_bars:
             measure_pre = 'NaN'
             guess = ''
@@ -237,7 +237,7 @@ def parse_single_bmx(file_dir):
         for bpm_event in bpms:
             bar, fract, bpm = bpm_event
             irr = bar in irr_bars
-            div = 4 * measurement.get(bar, 1)
+            div = 4 * measures.get(bar, 1)
             num = fract.numerator
             denom = fract.denominator
             beat = int(fract * div)
@@ -278,7 +278,7 @@ def parse_single_bmx(file_dir):
             if note[2].startswith(sfx_sup_cat):
                 bar, fract, sfx = note
                 irr = bar in irr_bars
-                div = 4 * measurement.get(bar, 1)
+                div = 4 * measures.get(bar, 1)
                 num = fract.numerator
                 denom = fract.denominator
                 if (irr):
@@ -303,7 +303,7 @@ def parse_single_bmx(file_dir):
         output_file.write('\n')
 
     if (len(irr_bars) != 0):
-        output_file.write('*: This bar has a measure other than ?/4. If intentional, see "Soft Landing in BMS"; if not, it might be because of measurements that aren\'t based on quarter notes, such as 7/8. To avoid ambiguity, the potential measurement would be marked with a question mark beside it. It may be taken as a reference.')
+        output_file.write('*: This bar has a measure other than ?/4. If the charter did this on purpose, see "Soft Landing in BMS"; if not, it might be due to a measure based not on quarter notes, such as 7/8. To avoid ambiguity, the potential measure is marked with a question mark beside it. It's only for reference.')
 
     sourse_file.close()
     output_file.close()

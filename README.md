@@ -2,25 +2,25 @@ BMSreader.py
 =
 ### What Is It?
 
-This is a python program designed for Windows users that reads, extracts and calculates the rhythm map of a chart file in accordance to BMS data storing formats.
+This is a python program designed for the Windows operating system that reads and extracts the rhythm map from a valid *.bms* or *.bme* file (in accordance to standard BMS data storing formats).
 
-> I deliberately avoided non-native libraries, so you should be able to use it without any pip shenanigans if you have python runtime installed.
+> I deliberately avoided non-native libraries so you can run the program without any pip shenanigans. A python runtime environment is still required.
 
-### Convention of this README.md
+### Conventions of this README.md
 
-All outputs in text-form of this program have either 4 spaces or a pipe followed by 3 spaces as one indentation.
+All text-form outputs of this program have either 4 spaces or a pipe followed by 3 spaces as an indentation.
 
-In the sample text below, all contents within a pair of square brackets will change depending on the context and all contents after a hash sign(#) only serve as an annotation.
+In the sample text below, all contents inside a pair of square brackets change depending on the context and all contents after a hash sign(#) only serve as an annotation.
 
 ### Running the Program
 
-To run this program, simply open the command prompt at the directory where this program is located and type in
+To run this program, open the command prompt at the directory where this program is located. Type in the following command and hit enter. 
 ```
 python BMSreader.py
 ```
-Then you will be prompted with a pop-up window where you can select the file or the files you want to analyze.
+You will then be prompted with a pop-up window where you can select the file or the files you want to analyze.
 
-Note that this program defaults to filter out all file extensions other than *.bms* and *.bme*, but you can manually choose to show those files in the pop-up menu. They might not work though.
+Note that this program defaults to filter out all file extensions other than *.bms* and *.bme*, but you can choose to show those files in the pop-up menu. They might not work though.
 
 *If you find such a format that should be supported (i.e. complies to the BMS file standards) but isn't, feel free to submit an Issue.*
 
@@ -28,7 +28,7 @@ If the program completes all tasks with no errors, it will print this in the com
 ```
 Selected file(s):
     [filename with the original extension]
-        Bars [numbers] have irregular measurements!    # this may show up
+        Bars [numbers] have irregular measures!    # this may show up
         Successfully parsed as [filename with the extension changed to .txt] .
     [... so on]
 ```
@@ -39,21 +39,21 @@ Selected file(s):
     [filename with the original extension]
         Exception: [an exception].
 ```
-*please submit an Issue and make sure to include the file you tried to use it on or at least a link to it in the Issue description.*
+*please submit an Issue and include a link to the file you tried it on in the Issue's description.*
 
-However, if this is caused by you feeding it a file of a wrong format, do not blame on me for that.
+**However, if this is caused by you feeding it a file of wrong format, do not blame on me for that.**
 
 ### Output
 
-For each successfully analyzed *.bms* or *.bme* file, a *.txt* file with the same name will be generated **in the same directory**. This *.txt* file contains information of **measurement changes**, **BPM changes** and the thing I call **the Rhythm Map** all according to the BMS notation, which means it might not be accurate and necessary when viewed from the music perspective.
+For each successfully analyzed *.bms* or *.bme* file, a *.txt* file with the same name will be generated **in the same directory**. This *.txt* file contains information of **measure changes**, **BPM changes** and the thing I call **the rhythm map**. This *.txt* file represents exclusively the original notation in the *.bms* or *.bme* file, which means it might not be accurate or necessary when viewed from the music perspective.
 
-A singular *.txt* file looks like this:
+A single *.txt* file looks like this:
 ```
-*=========================== MEASUREMENTS
+*=========================== MEASURES
 
-Bar [number]: [a measurement such as 3/4]    # if the measurement is regular, it will always appear in the form of [some number]/4
-Bar [number]: [a measurement such as 15/16]?    # this bar has irregular measurement but the program found an approximation with an error of less than 10^-6
-Bar [number]: [a measurement such as 51/57]? ([a float number])    # same but the program only found an approximation with an error of less than 10^-3
+Bar [number]: [a measure such as 3/4]    # if the measure is regular, it will always appear in the form of [some number]/4
+Bar [number]: [a measure such as 15/16]?    # this bar has irregular measure but the program found an approximation with an error of less than 10^-6
+Bar [number]: [a measure such as 51/57]? ([a float number])    # same but the program only found an approximation with an error of less than 10^-3
 Bar [number]: [a float number]    # it only tries with integer denominators less or equal to 192, after that the attempt ends
 [... so on]
 
@@ -61,12 +61,12 @@ Bar [number]: [a float number]    # it only tries with integer denominators less
 
 *=========================== BPM INFORMATION
 
-Bar [number] ([the measurement of this bar]):
+Bar [number] ([the measure of this bar]):
 |   Beat [number]:
 |   |   [a fraction of the beat]: [bpm number]
 |   |   [... so on]
 |   [... so on]
-Bar [number]*:    # an asterisk(*) indicates an irregular measurement within this bar
+Bar [number]*:    # an asterisk(*) indicates an irregular measure within this bar
 |   [a fraction of the bar]: [bpm number]
 |   [... so on]
 [... so on]
@@ -75,23 +75,23 @@ Bar [number]*:    # an asterisk(*) indicates an irregular measurement within thi
 
 *=========================== RHYTHM MAP
 
-[the alleged name of one texture]:
-    [sub-components]:    # sometimes the name can be further devided and sorted
-    |   Bar [number] ([the measurement of this bar]):
+[the alleged name of one timbre/tone]:
+    [sub-components]:    # sometimes the name can be further divided and sorted
+    |   Bar [number] ([the measure of this bar]):
     |   |   Beat [number]:
     |   |   |   [a fraction of the beat]: [the file name of the sound which is played at this exact time, without the extension]
     |   |   |   [... so on]
     |   |   [... so on]
     |   [... so on]
     [... so on]
-[the alleged name of one texture]:    # and sometimes it can't
-    Bar [number]*:    # an asterisk(*) indicates an irregular measurement within this bar
+[the alleged name of one timbre/tone]:    # and sometimes it can't
+    Bar [number]*:    # same asterisk notation
     |   [a fraction of the bar]: [the file name of the sound which is played at this exact time, without the extension]
     |   [... so on]
     [... so on]
 [... so on]
 
-*: This bar has a measure of a none integer value. If intentional, see "Soft Landing in BMS"; if not, it might be caused by measurements that aren't based on quarter notes, such as 7/8. To avoid ambiguity, the possible measurement is not given.    # appears at the end of file when there exists any bar with irregular measurement
+*: This bar has a measure other than ?/4. If the charter did this on purpose, see "Soft Landing in BMS"; if not, it might be due to a measure based not on quarter notes, such as 7/8. To avoid ambiguity, the potential measure is marked with a question mark beside it. It's only for reference.    # appears at the end of file when there exists any bar with irregular measure
 
 ```
 [*Soft Landing*, a.k.a. *ソフラン*.](https://ja.wikipedia.org/wiki/%E3%82%BD%E3%83%95%E3%83%A9%E3%83%B3) (The third definition on the page.)
@@ -100,6 +100,8 @@ The rest is up to your interpretation.
 
 ### Words from the Programmer
 
-I hope this program can save your time figuring out whatever complex rhythm of a BMS song you're having trouble with : ]
+I hope this program save you from the burden of having to manually figure out whatever complex rhythms are in the BMS song you were having trouble with : ]
+
+Inspired by [vschartTOpez-Generator](https://github.com/ziyang51571/vschartTOpez-Generator). Follow [this talent](https://github.com/ziyang51571) for more brilliant content!
 
 DoDddsqa, 2026
