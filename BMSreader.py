@@ -96,8 +96,6 @@ def parse_single_bmx(file_dir):
     sfx_list = []
     valid_flag = []
 
-    header_info_idx = 0
-    expansion_info_idx = -1
     main_info_idx = 0
 
     note_chart = []
@@ -112,10 +110,6 @@ def parse_single_bmx(file_dir):
             sfx_list.append(sfx)
             note_ass[line[4:6]] = sfx
             valid_flag.append(line[4:6])
-        elif (line == '*---------------------- HEADER FIELD'):
-            header_info_idx = line_idx
-        elif (line == '*---------------------- EXPANSION FIELD'):
-            expansion_info_idx = line_idx
         elif (line == '*---------------------- MAIN DATA FIELD'):
             main_info_idx = line_idx
         elif (line.startswith('#BPM') and line[4] == ' '):
@@ -133,8 +127,10 @@ def parse_single_bmx(file_dir):
     name_comp_depth = analyse_wav_names(sfx_list)
     sfx_sup_cat_parental = {}
     sfx_sup_cat_list = []
+    name_to_comp = {}
     for name_c_d_term in name_comp_depth:
         sfx_sup_cat = name_c_d_term[name_c_d_term[-1]]
+        name_to_comp[name_c_d_term[-2]] = sfx_sup_cat
         if (sfx_sup_cat not in sfx_sup_cat_list):
             sfx_sup_cat_list.append(sfx_sup_cat)
         sfx_sup_cat_parental[sfx_sup_cat] = name_c_d_term[0:name_c_d_term[-1] + 1]
@@ -209,13 +205,13 @@ def parse_single_bmx(file_dir):
             guess = ''
             found = False
             for guesslet in range(3, 193):
-                if (abs(guesslet * measure_val - int(guesslet * measure_val)) < 0.000001):
-                    guess = f'{int(guesslet * measure_val)}/{guesslet}'
+                if (abs(guesslet * measure_val - round(guesslet * measure_val)) < 0.000001):
+                    guess = f'{round(guesslet * measure_val)}/{guesslet}'
                     output_file.write(f'Bar {i}: {guess}?\n')
                     found = True
                     break
-                elif (abs(guesslet * measure_val - int(guesslet * measure_val)) < 0.001):
-                    guess = f'{int(guesslet * measure_val)}/{guesslet}'
+                elif (abs(guesslet * measure_val - round(guesslet * measure_val)) < 0.001):
+                    guess = f'{round(guesslet * measure_val)}/{guesslet}'
                     output_file.write(f'Bar {i}: {guess}? ({measure_val}/1)\n')
                     found = True
                     break
@@ -275,7 +271,7 @@ def parse_single_bmx(file_dir):
         p_parental = parental
 
         for note in note_chart:
-            if note[2].startswith(sfx_sup_cat):
+            if name_to_comp[note[2]] == sfx_sup_cat:
                 bar, fract, sfx = note
                 irr = bar in irr_bars
                 div = 4 * measures.get(bar, 1)
@@ -303,7 +299,7 @@ def parse_single_bmx(file_dir):
         output_file.write('\n')
 
     if (len(irr_bars) != 0):
-        output_file.write('*: This bar has a measure other than ?/4. If the charter did this on purpose, see "Soft Landing in BMS"; if not, it might be due to a measure based not on quarter notes, such as 7/8. To avoid ambiguity, the potential measure is marked with a question mark beside it. It's only for reference.')
+        output_file.write('*: This bar has a measure other than ?/4. If the charter did this on purpose, there could be many reasons, one of which is "Soft Landing in BMS"; if not, it might be due to a measure not based on quarter notes, such as 7/8. To avoid ambiguity, the potential measure is marked with a question mark beside it. It\'s only for reference.')
 
     sourse_file.close()
     output_file.close()
@@ -312,7 +308,7 @@ def parse_single_bmx(file_dir):
 def main():
     files = []
 
-    files = filedialog.askopenfilenames(title="Select the files you want to convert:", filetypes=[("Chart Files", "*.bme *.bms"), ("All Files", "*.*")])
+    files = filedialog.askopenfilenames(title="Select the files you'd like to analyze:", filetypes=[("Chart Files", "*.bme *.bms"), ("All Files", "*.*")])
 #    >.<
     print("Selected file(s):")
     for file in files:
