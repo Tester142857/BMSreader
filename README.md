@@ -37,7 +37,7 @@ Selected file(s):
     [... so on]
 ```
 
-If it encounters error when dealing with one file and returns an exception instead:
+If it encounters an error during the processing of one file and returns an exception instead:
 ```
 Selected file(s):
     [filename with the original extension]
