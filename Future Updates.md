@@ -10,6 +10,7 @@
 ### Reasonable Requests
 
 If you have any ideas just create a branch and edit this file there! I'll review them over time.
+
 如果你有什么想法可以直接在此新建一个分支并编辑这个文档！我会不定时查看。
 
 ### Bug Fixes
