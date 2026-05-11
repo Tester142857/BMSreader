@@ -1,16 +1,20 @@
 BMSreader.py
 =
+Language Selection: **Scuffed English** | [Simplified Chinese](./请读我！.md)
+
+(lmao)
+
 ### What Is It?
 
 This is a python program designed for the Windows operating system that reads and extracts the rhythm map from a valid *.bms* or *.bme* file (in accordance to standard BMS data storing formats).
 
-> I deliberately avoided non-native libraries so you can run the program without any pip shenanigans. A python runtime environment is still required.
+> I deliberately avoided non-native libraries so the user can run the program without any pip shenanigans. A python runtime environment is still required.
 
-### Conventions of this README.md
+### Conventions of This README.md
 
 All text-form outputs of this program have either 4 spaces or a pipe followed by 3 spaces as an indentation.
 
-In the sample text below, all contents inside a pair of square brackets change depending on the context and all contents after a hash sign(#) only serve as an annotation.
+In the sample text below, all contents inside a pair of square brackets change depending on the context and all contents after a hash sign(#) only serve as an annotation. Every ordinal number is **0-indexed**. 
 
 ### Running the Program
 
@@ -18,30 +22,30 @@ To run this program, open the command prompt at the directory where this program
 ```
 python BMSreader.py
 ```
-You will then be prompted with a pop-up window where you can select the file or the files you want to analyze.
+The user will then be prompted with a pop-up window where the user can select the file or the files they want to analyze.
 
-Note that this program defaults to filter out all file extensions other than *.bms* and *.bme*, but you can choose to show those files in the pop-up menu. They might not work though.
+Note that this program defaults to filter out all file extensions other than *.bms* and *.bme*, but the user can choose to show those files in the pop-up menu. They might not work though.
 
-*If you find such a format that should be supported (i.e. complies to the BMS file standards) but isn't, feel free to submit an Issue.*
+*If the user find such a format that should be supported (i.e. complies to the BMS file standards) but isn't, they can feel free to submit an Issue.*
 
 If the program completes all tasks with no errors, it will print this in the command prompt window:
 ```
 Selected file(s):
     [filename with the original extension]
-        Bars [numbers] have irregular measures!    # this may show up
+        Bars [numbers] have irregular measures!    # this might show up
         Successfully parsed as [filename with the extension changed to .txt] .
     [... so on]
 ```
 
-*If it doesn't and returns an exception instead:*
+If it encounters error when dealing with one file and returns an exception instead:
 ```
 Selected file(s):
     [filename with the original extension]
         Exception: [an exception].
 ```
-*please submit an Issue and include a link to the file you tried it on in the Issue's description.*
+**please submit an Issue and include a link to the problematic file in the Issue's description.**
 
-**However, if this is caused by you feeding it a file of wrong format, do not blame on me for that.**
+**However, if this is caused by the user feeding it a file of wrong format, do not blame on me for that.**
 
 ### Output
 
@@ -91,16 +95,16 @@ Bar [number]*:    # an asterisk(*) indicates an irregular measure within this ba
     [... so on]
 [... so on]
 
-*: This bar has a measure other than ?/4. If the charter did this on purpose, see "Soft Landing in BMS"; if not, it might be due to a measure based not on quarter notes, such as 7/8. To avoid ambiguity, the potential measure is marked with a question mark beside it. It's only for reference.    # appears at the end of file when there exists any bar with irregular measure
+*: This bar has a measure other than ?/4. If the charter did this on purpose, there could be many reasons, one of which is "Soft Landing in BMS"; if not, it might be due to a measure not based on quarter notes, such as 7/8. To avoid ambiguity, the potential measure is marked with a question mark beside it. It\'s only for reference.    # appears at the end of file when there exists any bar with irregular measure
 
 ```
-[*Soft Landing*, a.k.a. *ソフラン*.](https://ja.wikipedia.org/wiki/%E3%82%BD%E3%83%95%E3%83%A9%E3%83%B3) (The third definition on the page.)
+[*Soft Landing*, a.k.a. *ソフラン*](https://ja.wikipedia.org/wiki/%E3%82%BD%E3%83%95%E3%83%A9%E3%83%B3) (the third definition on the page)
 
-The rest is up to your interpretation.
+The rest is up to the user's interpretation.
 
-### Words from the Programmer
+### Words From the Programmer
 
-I hope this program save you from the burden of having to manually figure out whatever complex rhythms are in the BMS song you were having trouble with : ]
+I hope this program save fan-made charters from the burden of having to manually figure out whatever complex rhythms are in the BMS song they were having trouble with : ]
 
 Inspired by [vschartTOpez-Generator](https://github.com/ziyang51571/vschartTOpez-Generator). Follow [this talent](https://github.com/ziyang51571) for more brilliant content!
 
