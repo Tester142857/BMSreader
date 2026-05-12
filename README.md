@@ -6,7 +6,9 @@ Language Selection: **Scuffed English** | [Simplified Chinese](./请读我！.md
 
 ### What Is It?
 
-This is a python program designed for the Windows operating system that reads and extracts the rhythm map from a valid *.bms* or *.bme* file (in accordance to standard BMS data storing formats).
+This is a python program designed for the Windows operating system that reads and extracts the rhythm map from a valid *.bms* or *.bme* file (in accordance to standard BMS chart format).
+
+**The actual program can be downloaded [**here**](https://github.com/DoDddsqa/BMSreader/blob/main/BMSreader.py).**
 
 > I deliberately avoided non-native libraries so the user can run the program without any pip shenanigans. A python runtime environment is still required.
 
@@ -14,19 +16,19 @@ This is a python program designed for the Windows operating system that reads an
 
 All text-form outputs of this program have either 4 spaces or a pipe followed by 3 spaces as an indentation.
 
-In the sample text below, all contents inside a pair of square brackets change depending on the context and all contents after a hash sign(#) only serve as an annotation. Every ordinal number is **0-indexed**. 
+In all sample outputs below (those in code blocks), contents inside a pair of square brackets change depending on the context and contents right after a hash sign(#) only serve as an annotation. Every ordinal number is **0-indexed**. 
 
 ### Running the Program
 
-To run this program, open the command prompt at the directory where this program is located. Type in the following command and hit enter. 
+To run this program, open the command prompt under the directory where this program is located. Type in the following command and hit enter. 
 ```
 python BMSreader.py
 ```
-The user will then be prompted with a pop-up window where the user can select the file or the files they want to analyze.
+The user will then be prompted with a pop-up window where they can select the file or the files they want to analyze.
 
 Note that this program defaults to filter out all file extensions other than *.bms* and *.bme*, but the user can choose to show those files in the pop-up menu. They might not work though.
 
-*If the user find such a format that should be supported (i.e. complies to the BMS file standards) but isn't, they can feel free to submit an Issue.*
+*If the user find such a file type that should be supported (i.e. complies to the BMS file format) but isn't, they can feel free to submit an Issue.*
 
 If the program completes all tasks with no errors, it will print this in the command prompt window:
 ```
@@ -45,11 +47,11 @@ Selected file(s):
 ```
 **please submit an Issue and include a link to the problematic file in the Issue's description.**
 
-**However, if this is caused by the user feeding it a file of wrong format, do not blame on me for that.**
+**However, if this is caused by the user feeding it a file of a wrong format, do not blame on me for that.**
 
 ### Output
 
-For each successfully analyzed *.bms* or *.bme* file, a *.txt* file with the same name will be generated **in the same directory**. This *.txt* file contains information of **measure changes**, **BPM changes** and the thing I call **the rhythm map**. This *.txt* file represents exclusively the original notation in the *.bms* or *.bme* file, which means it might not be accurate or necessary when viewed from the music perspective.
+For each successfully analyzed *.bms* or *.bme* file, a *.txt* file with the same name will be generated **under the same directory**. This *.txt* file contains **measure changes**, **BPM changes** and a comprehensible **rhythm map**. This *.txt* file derives exclusively from the original notation in the *.bms* or *.bme* file, which means it might not be accurate or necessary when viewed from a musical perspective.
 
 A single *.txt* file looks like this:
 ```
@@ -104,8 +106,8 @@ The rest is up to the user's interpretation.
 
 ### Words From the Programmer
 
-I hope this program save fan-made charters from the burden of having to manually figure out whatever complex rhythms are in the BMS song they were having trouble with : ]
+I hope this program will save fan-made charters from the burden of having to manually figure out whatever complex rhythm in the BMS song they were having trouble with is : ]
 
-Inspired by [vschartTOpez-Generator](https://github.com/ziyang51571/vschartTOpez-Generator). Follow [this talent](https://github.com/ziyang51571) for more brilliant content!
+Inspired by [vschartTOpez-Generator](https://github.com/ziyang51571/vschartTOpez-Generator). Follow [this talent](https://github.com/ziyang51571) for more brilliant content.
 
 DoDddsqa, 2026
